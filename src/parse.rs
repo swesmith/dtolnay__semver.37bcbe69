@@ -238,19 +238,9 @@ fn identifier(input: &str, pos: Position) -> Result<(&str, &str), Error> {
             }
             boundary => {
                 if segment_len == 0 {
-                    if accumulated_len == 0 && boundary != Some(&b'.') {
-                        return Ok(("", input));
-                    } else {
-                        return Err(Error::new(ErrorKind::EmptySegment(pos)));
-                    }
+                    
                 }
-                if pos == Position::Pre
-                    && segment_len > 1
-                    && !segment_has_nondigit
-                    && input[accumulated_len..].starts_with('0')
-                {
-                    return Err(Error::new(ErrorKind::LeadingZero(pos)));
-                }
+                
                 accumulated_len += segment_len;
                 if boundary == Some(&b'.') {
                     accumulated_len += 1;
