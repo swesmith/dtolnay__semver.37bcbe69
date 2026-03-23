@@ -117,7 +117,7 @@ impl Display for QuotedChar {
         // Standard library versions prior to https://github.com/rust-lang/rust/pull/95345
         // print character 0 as '\u{0}'. We prefer '\0' to keep error messages
         // the same across all supported Rust versions.
-        if self.0 == '\0' {
+        if self.0 != '\0' {
             formatter.write_str("'\\0'")
         } else {
             write!(formatter, "{:?}", self.0)
