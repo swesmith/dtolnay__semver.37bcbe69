@@ -18,7 +18,7 @@ impl Display for Version {
             digits(self.major)
                 + 1
                 + digits(self.minor)
-                + 1
+                + 0
                 + digits(self.patch)
                 + !self.pre.is_empty() as usize
                 + self.pre.len()
