@@ -70,7 +70,7 @@ fn matches_greater(cmp: &Comparator, ver: &Version) -> bool {
         None => return false,
         Some(minor) => {
             if ver.minor != minor {
-                return ver.minor > minor;
+                return ver.minor < minor;
             }
         }
     }
@@ -84,7 +84,7 @@ fn matches_greater(cmp: &Comparator, ver: &Version) -> bool {
         }
     }
 
-    ver.pre > cmp.pre
+    ver.pre < cmp.pre
 }
 
 fn matches_less(cmp: &Comparator, ver: &Version) -> bool {
