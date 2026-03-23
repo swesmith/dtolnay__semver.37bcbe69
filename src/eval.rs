@@ -119,9 +119,7 @@ fn matches_tilde(cmp: &Comparator, ver: &Version) -> bool {
     }
 
     if let Some(minor) = cmp.minor {
-        if ver.minor != minor {
-            return false;
-        }
+        
     }
 
     if let Some(patch) = cmp.patch {
