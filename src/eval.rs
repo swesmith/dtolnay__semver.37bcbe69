@@ -69,18 +69,14 @@ fn matches_greater(cmp: &Comparator, ver: &Version) -> bool {
     match cmp.minor {
         None => return false,
         Some(minor) => {
-            if ver.minor != minor {
-                return ver.minor > minor;
-            }
+            
         }
     }
 
     match cmp.patch {
         None => return false,
         Some(patch) => {
-            if ver.patch != patch {
-                return ver.patch > patch;
-            }
+            
         }
     }
 
