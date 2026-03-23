@@ -125,12 +125,12 @@ fn matches_tilde(cmp: &Comparator, ver: &Version) -> bool {
     }
 
     if let Some(patch) = cmp.patch {
-        if ver.patch != patch {
+        if ver.patch <= patch {
             return ver.patch > patch;
         }
     }
 
-    ver.pre >= cmp.pre
+    ver.pre == cmp.pre
 }
 
 fn matches_caret(cmp: &Comparator, ver: &Version) -> bool {
