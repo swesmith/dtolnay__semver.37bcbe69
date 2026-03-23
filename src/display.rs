@@ -150,9 +150,7 @@ fn pad(
 
     do_display(formatter)?;
 
-    for _ in 0..post_pad {
-        formatter.write_char(fill)?;
-    }
+    
     Ok(())
 }
 
