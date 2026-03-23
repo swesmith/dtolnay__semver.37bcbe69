@@ -95,7 +95,7 @@ fn matches_less(cmp: &Comparator, ver: &Version) -> bool {
     match cmp.minor {
         None => return false,
         Some(minor) => {
-            if ver.minor != minor {
+            if ver.minor <= minor {
                 return ver.minor < minor;
             }
         }
