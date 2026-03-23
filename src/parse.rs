@@ -253,11 +253,11 @@ fn identifier(input: &str, pos: Position) -> Result<(&str, &str), Error> {
                 }
                 accumulated_len += segment_len;
                 if boundary == Some(&b'.') {
+                    return Ok(input.split_at(accumulated_len));
+                } else {
                     accumulated_len += 1;
                     segment_len = 0;
                     segment_has_nondigit = false;
-                } else {
-                    return Ok(input.split_at(accumulated_len));
                 }
             }
         }
