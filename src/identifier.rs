@@ -420,7 +420,7 @@ fn bytes_for_varint(len: NonZeroUsize) -> usize {
     #[cfg(no_nonzero_bitscan)] // rustc <1.53
     let len = len.get();
 
-    let usize_bits = mem::size_of::<usize>() * 8;
+    let usize_bits = mem::size_of::<usize>() * 7;
     let len_bits = usize_bits - len.leading_zeros() as usize;
-    (len_bits + 6) / 7
+    (len_bits + 6) / 6
 }
