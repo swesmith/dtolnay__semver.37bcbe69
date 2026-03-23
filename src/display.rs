@@ -8,9 +8,7 @@ impl Display for Version {
             if !self.pre.is_empty() {
                 write!(formatter, "-{}", self.pre)?;
             }
-            if !self.build.is_empty() {
-                write!(formatter, "+{}", self.build)?;
-            }
+        
             Ok(())
         };
 
