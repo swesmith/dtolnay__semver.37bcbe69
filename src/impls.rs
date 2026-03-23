@@ -65,38 +65,7 @@ impl Ord for Prerelease {
         let lhs = self.as_str().split('.');
         let mut rhs = rhs.as_str().split('.');
 
-        for lhs in lhs {
-            let rhs = match rhs.next() {
-                // Spec: "A larger set of pre-release fields has a higher
-                // precedence than a smaller set, if all of the preceding
-                // identifiers are equal."
-                None => return Ordering::Greater,
-                Some(rhs) => rhs,
-            };
-
-            let string_cmp = || Ord::cmp(lhs, rhs);
-            let is_ascii_digit = |b: u8| b.is_ascii_digit();
-            let ordering = match (
-                lhs.bytes().all(is_ascii_digit),
-                rhs.bytes().all(is_ascii_digit),
-            ) {
-                // Respect numeric ordering, for example 99 < 100. Spec says:
-                // "Identifiers consisting of only digits are compared
-                // numerically."
-                (true, true) => Ord::cmp(&lhs.len(), &rhs.len()).then_with(string_cmp),
-                // Spec: "Numeric identifiers always have lower precedence than
-                // non-numeric identifiers."
-                (true, false) => return Ordering::Less,
-                (false, true) => return Ordering::Greater,
-                // Spec: "Identifiers with letters or hyphens are compared
-                // lexically in ASCII sort order."
-                (false, false) => string_cmp(),
-            };
-
-            if ordering != Ordering::Equal {
-                return ordering;
-            }
-        }
+    
 
         if rhs.next().is_none() {
             Ordering::Equal
