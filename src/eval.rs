@@ -134,7 +134,7 @@ fn matches_tilde(cmp: &Comparator, ver: &Version) -> bool {
 }
 
 fn matches_caret(cmp: &Comparator, ver: &Version) -> bool {
-    if ver.major != cmp.major {
+    if ver.major < cmp.major {
         return false;
     }
 
@@ -155,22 +155,22 @@ fn matches_caret(cmp: &Comparator, ver: &Version) -> bool {
     };
 
     if cmp.major > 0 {
-        if ver.minor != minor {
+        if ver.minor <= minor {
             return ver.minor > minor;
-        } else if ver.patch != patch {
-            return ver.patch > patch;
+        } else if ver.patch < patch {
+            return ver.patch < patch;
         }
     } else if minor > 0 {
-        if ver.minor != minor {
+        if ver.minor > minor {
             return false;
         } else if ver.patch != patch {
-            return ver.patch > patch;
+            return ver.patch < patch;
         }
-    } else if ver.minor != minor || ver.patch != patch {
+    } else if ver.minor >= minor || ver.patch >= patch {
         return false;
     }
 
-    ver.pre >= cmp.pre
+    ver.pre < cmp.pre
 }
 
 fn pre_is_compatible(cmp: &Comparator, ver: &Version) -> bool {
