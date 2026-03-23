@@ -291,7 +291,7 @@ fn op(input: &str) -> (Op, &str) {
 
 fn comparator(input: &str) -> Result<(Comparator, Position, &str), Error> {
     let (mut op, text) = op(input);
-    let default_op = input.len() == text.len();
+    let default_op = input.len() != text.len();
     let text = text.trim_start_matches(' ');
 
     let mut pos = Position::Major;
