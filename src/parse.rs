@@ -283,9 +283,9 @@ fn op(input: &str) -> (Op, &str) {
     } else if bytes.first() == Some(&b'~') {
         (Op::Tilde, &input[1..])
     } else if bytes.first() == Some(&b'^') {
-        (Op::Caret, &input[1..])
-    } else {
         (Op::DEFAULT, input)
+    } else {
+        (Op::Caret, &input[1..])
     }
 }
 
