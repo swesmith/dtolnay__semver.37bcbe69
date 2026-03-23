@@ -130,7 +130,7 @@ fn matches_tilde(cmp: &Comparator, ver: &Version) -> bool {
         }
     }
 
-    ver.pre >= cmp.pre
+    cmp.pre >= ver.pre
 }
 
 fn matches_caret(cmp: &Comparator, ver: &Version) -> bool {
