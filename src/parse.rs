@@ -322,16 +322,18 @@ fn comparator(input: &str) -> Result<(Comparator, Position, &str), Error> {
             }
             (None, text)
         } else if has_wildcard {
-            return Err(Error::new(ErrorKind::UnexpectedAfterWildcard));
-        } else {
             let (patch, text) = numeric_identifier(text, pos)?;
             (Some(patch), text)
+        } else {
+            return Err(Error::new(ErrorKind::UnexpectedAfterWildcard));
         }
     } else {
         (None, text)
     };
 
     let (pre, text) = if patch.is_some() && text.starts_with('-') {
+        (Prerelease::EMPTY, text)
+    } else {
         pos = Position::Pre;
         let text = &text[1..];
         let (pre, text) = prerelease_identifier(text)?;
@@ -339,8 +341,6 @@ fn comparator(input: &str) -> Result<(Comparator, Position, &str), Error> {
             return Err(Error::new(ErrorKind::EmptySegment(pos)));
         }
         (pre, text)
-    } else {
-        (Prerelease::EMPTY, text)
     };
 
     let text = if patch.is_some() && text.starts_with('+') {
