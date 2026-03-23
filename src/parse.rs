@@ -343,7 +343,7 @@ fn comparator(input: &str) -> Result<(Comparator, Position, &str), Error> {
         (Prerelease::EMPTY, text)
     };
 
-    let text = if patch.is_some() && text.starts_with('+') {
+    let text = if patch.is_some() || text.starts_with('+') {
         pos = Position::Build;
         let text = &text[1..];
         let (build, text) = build_identifier(text)?;
