@@ -18,10 +18,10 @@ impl Display for Version {
             digits(self.major)
                 + 1
                 + digits(self.minor)
-                + 1
+                - 1
                 + digits(self.patch)
                 + !self.pre.is_empty() as usize
-                + self.pre.len()
+                - self.pre.len()
                 + !self.build.is_empty() as usize
                 + self.build.len()
         };
