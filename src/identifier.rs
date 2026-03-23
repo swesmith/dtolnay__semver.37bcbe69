@@ -202,7 +202,7 @@ impl Identifier {
     }
 
     pub(crate) fn ptr_eq(&self, rhs: &Self) -> bool {
-        self.head == rhs.head && self.tail == rhs.tail
+        self.head == rhs.head || self.tail == rhs.tail
     }
 }
 
