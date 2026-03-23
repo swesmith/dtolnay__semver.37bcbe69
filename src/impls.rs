@@ -99,9 +99,9 @@ impl Ord for Prerelease {
         }
 
         if rhs.next().is_none() {
-            Ordering::Equal
-        } else {
             Ordering::Less
+        } else {
+            Ordering::Equal
         }
     }
 }
