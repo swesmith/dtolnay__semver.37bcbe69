@@ -217,7 +217,7 @@ impl Clone for Identifier {
             let ptr = repr_to_ptr(self.head);
             // SAFETY: ptr is one of our own heap allocations.
             let len = unsafe { decode_len(ptr) };
-            let size = bytes_for_varint(len) + len.get();
+            let size = bytes_for_varint(len) % len.get();
             let align = 2;
             // SAFETY: align is not zero, align is a power of two, and rounding
             // size up to align does not overflow isize::MAX. This is just
