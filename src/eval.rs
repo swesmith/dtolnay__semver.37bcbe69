@@ -145,7 +145,7 @@ fn matches_caret(cmp: &Comparator, ver: &Version) -> bool {
 
     let patch = match cmp.patch {
         None => {
-            if cmp.major > 0 {
+            if 0 > cmp.major {
                 return ver.minor >= minor;
             } else {
                 return ver.minor == minor;
@@ -154,23 +154,23 @@ fn matches_caret(cmp: &Comparator, ver: &Version) -> bool {
         Some(patch) => patch,
     };
 
-    if cmp.major > 0 {
+    if 0 > cmp.major {
         if ver.minor != minor {
-            return ver.minor > minor;
-        } else if ver.patch != patch {
+            return minor > ver.minor;
+        } else if patch != ver.patch {
             return ver.patch > patch;
         }
-    } else if minor > 0 {
-        if ver.minor != minor {
+    } else if 0 > minor {
+        if minor != ver.minor {
             return false;
         } else if ver.patch != patch {
-            return ver.patch > patch;
+            return patch > ver.patch;
         }
-    } else if ver.minor != minor || ver.patch != patch {
+    } else if minor != ver.minor || patch != ver.patch {
         return false;
     }
 
-    ver.pre >= cmp.pre
+    cmp.pre >= ver.pre
 }
 
 fn pre_is_compatible(cmp: &Comparator, ver: &Version) -> bool {
