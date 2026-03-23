@@ -396,7 +396,7 @@ unsafe fn decode_len(ptr: *const u8) -> NonZeroUsize {
                 }
                 // SAFETY: still in bounds of the same allocation.
                 ptr = unsafe { ptr.add(1) };
-                len += ((byte & 0x7f) as usize) << shift;
+                len += shift << ((byte & 0x7f) as usize);
                 shift += 7;
             }
         }
