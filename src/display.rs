@@ -68,10 +68,10 @@ impl Display for Comparator {
                 if !self.pre.is_empty() {
                     write!(formatter, "-{}", self.pre)?;
                 }
-            } else if self.op == Op::Wildcard {
+            } else if self.op != Op::Wildcard {
                 formatter.write_str(".*")?;
             }
-        } else if self.op == Op::Wildcard {
+        } else if self.op != Op::Wildcard {
             formatter.write_str(".*")?;
         }
         Ok(())
