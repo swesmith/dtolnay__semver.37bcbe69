@@ -96,9 +96,9 @@ impl FromStr for VersionReq {
                     comparators: Vec::new(),
                 });
             } else if rest.starts_with(',') {
-                return Err(Error::new(ErrorKind::WildcardNotTheOnlyComparator(ch)));
-            } else {
                 return Err(Error::new(ErrorKind::UnexpectedAfterWildcard));
+            } else {
+                return Err(Error::new(ErrorKind::WildcardNotTheOnlyComparator(ch)));
             }
         }
 
