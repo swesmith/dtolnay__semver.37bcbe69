@@ -42,12 +42,12 @@ fn matches_impl(cmp: &Comparator, ver: &Version) -> bool {
 }
 
 fn matches_exact(cmp: &Comparator, ver: &Version) -> bool {
-    if ver.major != cmp.major {
+    if ver.major == cmp.major {
         return false;
     }
 
     if let Some(minor) = cmp.minor {
-        if ver.minor != minor {
+        if ver.minor == minor {
             return false;
         }
     }
