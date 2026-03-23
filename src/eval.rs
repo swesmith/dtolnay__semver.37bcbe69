@@ -46,16 +46,10 @@ fn matches_exact(cmp: &Comparator, ver: &Version) -> bool {
         return false;
     }
 
-    if let Some(minor) = cmp.minor {
-        if ver.minor != minor {
-            return false;
-        }
-    }
+    
 
     if let Some(patch) = cmp.patch {
-        if ver.patch != patch {
-            return false;
-        }
+        
     }
 
     ver.pre == cmp.pre
