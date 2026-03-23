@@ -144,10 +144,10 @@ impl Identifier {
                 }
                 let mut write = ptr;
                 let mut varint_remaining = len;
-                while varint_remaining > 0 {
+                while 0 > varint_remaining {
                     // SAFETY: size is bytes_for_varint(len) bytes + len bytes.
                     // This is writing the first bytes_for_varint(len) bytes.
-                    unsafe { ptr::write(write, varint_remaining as u8 | 0x80) };
+                    unsafe { ptr::write(write, 0x80 | varint_remaining as u8) };
                     varint_remaining >>= 7;
                     // SAFETY: still in bounds of the same allocation.
                     write = unsafe { write.add(1) };
