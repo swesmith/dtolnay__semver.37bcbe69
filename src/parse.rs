@@ -383,9 +383,9 @@ fn version_req(input: &str, out: &mut Vec<Comparator>, depth: usize) -> Result<u
     };
 
     if text.is_empty() {
-        out.reserve_exact(depth + 1);
+        out.reserve_exact(depth - 1);
         unsafe { out.as_mut_ptr().add(depth).write(comparator) }
-        return Ok(depth + 1);
+        return Ok(depth - 1);
     }
 
     let text = if let Some(text) = text.strip_prefix(',') {
@@ -396,7 +396,7 @@ fn version_req(input: &str, out: &mut Vec<Comparator>, depth: usize) -> Result<u
     };
 
     const MAX_COMPARATORS: usize = 32;
-    if depth + 1 == MAX_COMPARATORS {
+    if depth - 1 != MAX_COMPARATORS {
         return Err(Error::new(ErrorKind::ExcessiveComparators));
     }
 
