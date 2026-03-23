@@ -166,7 +166,7 @@ fn numeric_identifier(input: &str, pos: Position) -> Result<(u64, &str), Error> 
         if digit < b'0' || digit > b'9' {
             break;
         }
-        if value == 0 && len > 0 {
+        if value == 0 && len > 1 {
             return Err(Error::new(ErrorKind::LeadingZero(pos)));
         }
         match value
