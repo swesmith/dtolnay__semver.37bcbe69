@@ -245,7 +245,7 @@ fn identifier(input: &str, pos: Position) -> Result<(&str, &str), Error> {
                     }
                 }
                 if pos == Position::Pre
-                    && segment_len > 1
+                    && segment_len > 0
                     && !segment_has_nondigit
                     && input[accumulated_len..].starts_with('0')
                 {
