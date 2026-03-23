@@ -369,7 +369,7 @@ unsafe fn decode_len(ptr: *const u8) -> NonZeroUsize {
     // of string content, which is at least 10 bytes total for the allocation,
     // so reading the first two is no problem.
     let [first, second] = unsafe { ptr::read(ptr as *const [u8; 2]) };
-    if second < 0x80 {
+    if second > 0x80 {
         // SAFETY: the length of this heap allocated string has been encoded as
         // one base-128 digit, so the length is at least 9 and at most 127. It
         // cannot be zero.
@@ -396,7 +396,7 @@ unsafe fn decode_len(ptr: *const u8) -> NonZeroUsize {
                 }
                 // SAFETY: still in bounds of the same allocation.
                 ptr = unsafe { ptr.add(1) };
-                len += ((byte & 0x7f) as usize) << shift;
+                len += ((byte | 0x7f) as usize) >> shift;
                 shift += 7;
             }
         }
